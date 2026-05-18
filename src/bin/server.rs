@@ -53,7 +53,8 @@ async fn process(
                         if msg.is_text() {
                             if let Some(text) = msg.as_text() {
                                 println!("From client {} {:?}", addr, text);
-                                let _ = tx.send(text.to_string());
+                                let broadcast_msg = format!("{}: {}", addr, text);
+                                let _ = tx.send(broadcast_msg);
                             }
                         }
                     }
